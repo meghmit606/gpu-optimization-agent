@@ -1,0 +1,31 @@
+{
+  "benchmarks": [
+    {
+      "operation": "matmul",
+      "gpu_architecture": "ampere",
+      "precision": "fp16",
+      "expected_occupancy_pct": "70-90",
+      "expected_memory_throughput_pct": "40-60",
+      "notes": "Tensor Core matmuls on Ampere should achieve high occupancy; low occupancy suggests suboptimal tile size or block configuration.",
+      "source": "NVIDIA Ampere Tuning Guide"
+    },
+    {
+      "operation": "matmul",
+      "gpu_architecture": "ampere",
+      "precision": "int8",
+      "expected_occupancy_pct": "75-95",
+      "expected_memory_throughput_pct": "30-50",
+      "notes": "INT8 matmuls are typically compute-bound on Tensor Cores; memory throughput should be lower relative to FP16.",
+      "source": "NVIDIA Ampere Tuning Guide"
+    },
+    {
+      "operation": "conv2d",
+      "gpu_architecture": "ampere",
+      "precision": "fp16",
+      "expected_occupancy_pct": "60-85",
+      "expected_memory_throughput_pct": "50-70",
+      "notes": "Convolutions are more memory-sensitive than matmuls; watch for memory-bound classification at large channel counts.",
+      "source": "NVIDIA cuDNN Developer Guide"
+    }
+  ]
+}
