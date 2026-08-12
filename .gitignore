@@ -1,0 +1,9 @@
+venv/
+.env
+__pycache__/
+*.pyc
+data/vectorstore/
+*.bin
+*.gguf
+*.safetensors
+.ipynb_checkpoints/
